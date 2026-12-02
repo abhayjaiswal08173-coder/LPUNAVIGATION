@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LPU Smart Campus Navigator</title>
+
+    <!-- Website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">L</div>
+
+            <div class="logo-text">
+                <h2>LPU Navigator</h2>
+                <p>Smart Campus Navigation</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="https://scholix.app/lpu/campus/map">Explore Map</a>
+            <a href="https://iviewd.com/lpu2/">Tour LPU</a>
+        </nav>
+
+        <button class="location-btn" onclick="getLocation()">
+            📍 My Location
+        </button>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tag">WELCOME TO LPU</span>
+
+                <h1>
+                    Find Your Way Around
+                    <span>Lovely Professional University</span>
+                </h1>
+
+                <p>
+                    Explore the campus, discover important places
+                    and find your destination easily with our
+                    Smart Campus Navigation System.
+                </p>
+
+                <a href="https://scholix.app/lpu/campus/map" class="explore-btn">
+                    Explore Campus →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SEARCH SECTION ================= -->
+
+        <section class="search-section" id="explore">
+
+            <div class="section-heading">
+
+                <span class="small-heading">CAMPUS NAVIGATION</span>
+
+                <h2>Where do you want to go?</h2>
+
+                <p>
+                    Select your starting point and destination.
+                </p>
+
+            </div>
+
+
+            <div class="search-card">
+
+                <div class="input-group">
+
+                    <label for="start">
+                        Starting Point
+                    </label>
+
+                    <select id="start">
+
+                        <option value="">
+                            Select starting point
+                        </option>
+
+                        <option value="current">
+                            My Current Location
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="destination">
+                        Destination
+                    </label>
+
+                    <select id="destination">
+
+                        <option value="">
+                            Select destination
+                        </option>
+
+                        <option value="lpu">
+                            LPU Campus Reference Point
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="search-btn"
+                    onclick="findRoute()"
+                >
+                    Find Route →
+                </button>
+
+            </div>
+
+            <p class="notice">
+                More verified campus destinations will be added
+                as the campus map is developed.
+            </p>
+
+        </section>
+
+
+        <!-- ================= MAP SECTION ================= -->
+
+        <section class="map-section">
+
+            <div class="section-heading">
+
+                <span class="small-heading">INTERACTIVE MAP</span>
+
+                <h2>Explore LPU Campus</h2>
+
+                <p>
+                    Zoom, move and explore the university map.
+                </p>
+
+            </div>
+
+
+            <div class="map-container">
+
+                <div id="map"></div>
+
+            </div>
+
+
+            <div class="map-info">
+
+                <p>
+                    📍 Lovely Professional University,
+                    Phagwara, Punjab, India
+                </p>
+
+                <p>
+                    Map data © OpenStreetMap contributors
+                </p>
+
+            </div>
+
+            <div id="location-status" class="location-status">
+                Ready to explore the campus.
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEATURES SECTION ================= -->
+
+        <section class="features-section">
+
+            <div class="section-heading">
+
+                <span class="small-heading">OUR FEATURES</span>
+
+                <h2>Explore Campus Easily</h2>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Interactive Map</h3>
+                    <p>
+                        Explore the university through an
+                        interactive digital map.
+                    </p>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Live Location</h3>
+                    <p>
+                        Find your current position using
+                        your device GPS.
+                    </p>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚶</div>
+                    <h3>Smart Navigation</h3>
+                    <p>
+                        Find walking directions between
+                        campus locations.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section class="about-section" id="about">
+
+            <span class="small-heading">ABOUT PROJECT</span>
+
+            <h2>About LPU Navigator</h2>
+
+            <p>
+                LPU Smart Campus Navigator is a web-based
+                navigation project designed to help students,
+                faculty members and visitors explore
+                Lovely Professional University.
+
+                Our goal is to make finding campus locations
+                easier through interactive maps and
+                smart navigation features.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>LPU Smart Campus Navigator</h3>
+
+        <p>
+            Making Campus Navigation Simple and Smart.
+        </p>
+
+        <p class="copyright">
+            © 2026 LPU Smart Campus Navigator.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
